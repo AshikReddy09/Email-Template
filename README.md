@@ -1,12 +1,12 @@
 # VARNIO ecosystem email campaign
 
-This folder is published as a static GitHub Pages site. The page is a browser preview of the email; the files in `assets/` are also the public HTTPS image host used by Gmail.
+The repository root is published as a static GitHub Pages site. The page is a browser preview of the email; the files in `assets/` are also the public HTTPS image host used by Gmail.
 
 ## Publish with GitHub Pages
 
-The repository workflow deploys this folder whenever changes are pushed to `main` (or when manually run). In GitHub, enable **Settings → Pages → Build and deployment → Source: GitHub Actions**. After the first successful workflow, the campaign page is available at:
+The GitHub Actions workflow deploys the repository root whenever changes are pushed to `main` (or when manually run). In GitHub, enable **Settings → Pages → Build and deployment → Source: GitHub Actions**. After the first successful workflow, the campaign page is available at:
 
-`https://ashikreddy09.github.io/VARNIO-v3-Email-Template/`
+`https://ashikreddy09.github.io/Email-Template/`
 
 Allow a minute or two after a push for the deployment to finish. The image files are under `/assets/` on that Pages site.
 
