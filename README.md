@@ -1,6 +1,6 @@
 # VARNIO ecosystem email campaign
 
-The `varnio-ecosystem-campaign/` folder is published as a static GitHub Pages site. Its page is a browser preview of the email; the files in `varnio-ecosystem-campaign/assets/` are also the public HTTPS image host used by Gmail.
+This folder is published as a static GitHub Pages site. The page is a browser preview of the email; the files in `assets/` are also the public HTTPS image host used by Gmail.
 
 ## Publish with GitHub Pages
 
