@@ -1,64 +1,41 @@
-# VARNIO Ecosystem Campaign – "Five Ecosystems. One Vision. A Bigger Future."
+# VARNIO ecosystem email campaign
+
+This folder is published as a static GitHub Pages site. The page is a browser preview of the email; the files in `assets/` are also the public HTTPS image host used by Gmail.
+
+## Publish with GitHub Pages
+
+The repository workflow deploys this folder whenever changes are pushed to `main` (or when manually run). In GitHub, enable **Settings → Pages → Build and deployment → Source: GitHub Actions**. After the first successful workflow, the campaign page is available at:
+
+`https://ashikreddy09.github.io/VARNIO-v3-Email-Template/`
+
+Allow a minute or two after a push for the deployment to finish. The image files are under `/assets/` on that Pages site.
+
+## Add the email to Gmail
+
+Gmail does not import a raw `.html` file into its compose editor. To use the campaign:
+
+1. Open the published Pages campaign in Chrome after deployment and confirm the images load.
+2. Open `index.html` from this folder in Chrome, select the rendered page (`Cmd+A`), copy (`Cmd+C`), then paste into the Gmail message body (`Cmd+V`). The page's email HTML is already built with inline styles and published image URLs.
+3. Add a subject. Suggested: **Four technology ecosystems. One bigger vision.**
+4. Send a test to yourself and inspect it in Gmail web and mobile. Gmail may adjust colors in dark mode.
+5. Use Gmail's mail merge or an email platform for personalization and unsubscribe handling at scale. Test the merge fields and unsubscribe link before sending.
+
+## Before sending
+
+The HTML intentionally keeps these campaign-specific fields visible for review:
+
+- `[REGISTERED_OFFICE_ADDRESS]` — replace with VARNIO's registered office address.
+- `[UNSUBSCRIBE_LINK]` — replace with the unsubscribe URL provided by your sending platform. Do not send while this placeholder remains.
+- `{{First_Name}}` and `{{Company_Name}}` — use the merge syntax supported by your sending platform, or replace with suitable generic wording for a one-to-one Gmail send.
+
+Do not publish a final send version with unresolved placeholders. GitHub Pages is a static host: it serves the preview and images, but does not send email, process opt-outs, or personalize messages.
 
 ## Files
-- `index.html` – email using local `assets/` paths (for preview in a browser only)
-- `assets/` – hero-animation.gif (0.6 MB, 720 px wide for sharp display), hero-static.png (Outlook / fallback), 6 line-art capability tiles, scroll-cue.gif, signal-line.gif, v3-progress.gif, cta-rings.gif, varnio-logo.png
-- `previews/` – desktop-preview.png, mobile-preview.png (rendered with the static hero)
-- `tools/build_email.py` – regenerates the HTML with your hosted image URL
-- `tools/build_assets.py` – regenerates the animated assets (needs Bricolage Grotesque + DM Mono in a `fonts/` folder two levels up)
 
-## Before you send – 4 placeholders
-| Placeholder | Replace with |
-|---|---|
-| `[REGISTERED_OFFICE_ADDRESS]` | Registered office address (required for bulk-mail compliance) |
-| `[UNSUBSCRIBE_LINK]` | Unsubscribe URL (most mail-merge tools insert this for you) |
-| `{{First_Name}}`, `{{Company_Name}}` | Merge fields – rename to match your mail-merge tool's syntax |
+- `index.html` — browser preview and copy source for Gmail
+- `assets/` — images, including the animated hero and static fallbacks
+- `previews/` — desktop and mobile reference images
+- `tools/build_email.py` — generator for the longer campaign variant; accepts an image base URL and output path
+- `tools/build_assets.py` — asset generator; requires the fonts described in the script
 
-Already filled: hello@varnio.co.in, https://varnio.co.in/, LinkedIn company page, booking link.
-
-## Using this in Gmail
-Gmail's compose window is a visual editor and cannot accept raw HTML or uploaded .html files. These steps work reliably:
-
-1. **Host the images (mandatory).** Upload the whole `assets/` folder to any HTTPS location you control (your website server, Cloudinary, GitHub Pages, etc.). Images pasted from your computer or as base64 will not display reliably for recipients.
-2. **Build the production HTML:**
-   `python3 tools/build_email.py https://YOUR-HOST/PATH/assets/ index.production.html`
-3. Replace the two placeholders above in `index.production.html` (or leave `[UNSUBSCRIBE_LINK]` for your mail-merge tool).
-4. **Open `index.production.html` in Chrome**, wait for images to load, press Ctrl/Cmd+A then Ctrl/Cmd+C.
-5. In Gmail: Compose → click in the body → Ctrl/Cmd+V. Add the subject line. Optional: ⋮ → *Save as template* so the layout can be reused.
-6. **Send a test to yourself** (Gmail web, Gmail mobile app, and an Outlook/Apple Mail account) and check images, buttons and layout.
-7. For personalisation at scale, use a Gmail mail-merge add-on (e.g. GMass or YAMM) with a sheet containing First_Name and Company_Name columns. Paste the email into the add-on's compose window the same way.
-
-**Know the limits:**
-- Gmail strips `<style>` blocks on paste, so this email is built with inline styles only and a fluid layout. The motion comes from GIFs, not CSS animation.
-- Bricolage Grotesque / Instrument Sans (the varnio.co.in fonts) are not loaded by Gmail; live text falls back to Manrope / Segoe UI / Helvetica / Arial. The hero GIF carries the true typography.
-- Gmail dark mode may adjust the warm-white section. Test it.
-- Outlook desktop shows only a GIF's first frame, so the HTML serves `hero-static.png` to Outlook instead.
-- The hero loops 3 times then rests on the final frame (accessible and not distracting).
-- Gmail clips messages over ~102 KB of HTML (this one is ~22 KB before Gmail's own additions).
-- Sending limits: roughly 500 recipients/day on a free Gmail account and 2,000/day on Google Workspace. Verify current limits, and send in batches.
-- Deliverability: make sure SPF, DKIM and DMARC are set up for varnio.co.in. Bulk senders to Gmail need a working unsubscribe.
-
-## Subject lines (pick one)
-1. **Five Ecosystems. One Vision. Introducing VARNIO's Expanding Technology Network.** ← recommended (curiosity + clarity, matches the hero)
-2. Five platforms. One vision. See what's expanding at VARNIO.
-3. {{First_Name}}, VARNIO's technology ecosystem is growing
-4. Beyond technology: how VARNIO is expanding its ecosystem
-5. Complexity, clarified: VARNIO's expanding technology network
-
-**Preheader:** Discover the technology ecosystem strengthening VARNIO's approach to business transformation.
-*(Already embedded in the HTML as hidden text. Gmail uses it as the inbox preview.)*
-
-**Best combination:** Subject 1 + the suggested preheader.
-
-## Compliance notes
-- Partner names appear as text, not logos. Add official logos in `assets/partner-logos/` only after confirming each company's brand-usage permission.
-- The email makes no claim of endorsement, integration, certification, reseller status or partner tier. If you hold a formal programme designation (e.g. "Google Cloud Partner"), add the exact wording granted by that company.
-- V3 is mentioned without a link or URL, as specified.
-
-## QA checklist
-- [ ] Images load on Gmail web + mobile; hero animates
-- [ ] LET'S TALK BUSINESS opens a new mail to hello@varnio.co.in with subject "Business Enquiry – VARNIO"
-- [ ] BOOK A SLOT and EXPLORE VARNIO open correctly
-- [ ] {{First_Name}} / {{Company_Name}} populate (test a row with an empty company name)
-- [ ] No `[ ]` placeholders left in the sent version
-- [ ] Unsubscribe link and address visible in the footer
+The email uses table based layout and inline styles for broad email-client support. External image loading depends on the recipient's email client and image settings. Partner names are text and their mention does not imply endorsement or a joint offering.
